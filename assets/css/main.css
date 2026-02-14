@@ -1,0 +1,968 @@
+/*/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ================= CONTAINERS ================= */
+.passenger-page .container,
+.admin-page .container,
+.auth-page .container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ================= HEADINGS ================= */
+.passenger-page h2,
+.admin-page h2,
+.auth-page h2 {
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+
+/* ================= FORMS ================= */
+.passenger-page form input[type="text"],
+.passenger-page form input[type="email"],
+.passenger-page form input[type="password"],
+.passenger-page form select,
+.admin-page form input[type="text"],
+.admin-page form input[type="number"],
+.admin-page form select,
+.auth-page form input[type="text"],
+.auth-page form input[type="email"],
+.auth-page form input[type="password"],
+.auth-page form select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.passenger-page form input:focus,
+.admin-page form input:focus,
+.auth-page form input:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+/* ================= BUTTONS ================= */
+.passenger-page .btn,
+.admin-page .btn,
+.auth-page .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.passenger-page .btn:hover,
+.admin-page .btn:hover,
+.auth-page .btn:hover {
+    background-color: #219150;
+}
+
+/* ================= ALERTS ================= */
+.passenger-page .alert,
+.admin-page .alert,
+.auth-page .alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.passenger-page .alert-error,
+.admin-page .alert-error,
+.auth-page .alert-error {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.passenger-page .alert-success,
+.admin-page .alert-success,
+.auth-page .alert-success {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+/* ================= LINKS ================= */
+.passenger-page a,
+.admin-page a,
+.auth-page a {
+    color: #27ae60;
+    text-decoration: none;
+}
+
+.passenger-page a:hover,
+.admin-page a:hover,
+.auth-page a:hover {
+    text-decoration: underline;
+}
+
+/* ================= TABLES ================= */
+.admin-page table,
+.passenger-page table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.admin-page th,
+.admin-page td,
+.passenger-page th,
+.passenger-page td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.admin-page th,
+.passenger-page th {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ================= PASSENGER DASHBOARD CARDS ================= */
+.passenger-page .dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.passenger-page .dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 120px;
+    background-color: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.passenger-page .dashboard-card:hover {
+    background-color: #219150;
+    transform: translateY(-5px);
+}
+
+.passenger-page .dashboard-card .icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.passenger-page .dashboard-card .text {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ================= TICKET PAGE ================= */
+.passenger-page .ticket-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-top: 5px solid #27ae60;
+}
+
+.passenger-page .ticket-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.passenger-page .ticket-section {
+    margin: 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.passenger-page .ticket-section:last-child {
+    border-bottom: none;
+}
+
+.passenger-page .ticket-section p {
+    margin: 8px 0;
+}
+
+.passenger-page .label {
+    font-weight: bold;
+    color: #333;
+}
+
+.passenger-page .value {
+    color: #555;
+}
+
+.passenger-page .print-btn {
+    display: block;
+    text-align: center;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    background-color: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+
+.print-btn:hover {
+    background-color: #219150;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container, .ticket-container {
+        padding: 20px;
+        width: 90%;
+    }
+
+    th, td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .btn, .print-btn {
+        padding: 10px;
+    }
+}
+
+.site-header {
+    background-color: #0b3c5d;
+    color: white;
+    padding: 15px 20px;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.passenger-header {
+    background-color: #145374;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.site-footer {
+    background-color: #0b3c5d;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+
+
+/* Booking Page Container */
+.booking-form, .ticket-summary {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* Ticket Summary */
+.ticket-summary p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #333;
+}
+
+.ticket-summary strong {
+    color: #0b3c5d;
+}
+
+/* Forms */
+.booking-form input[type="text"],
+.booking-form input[type="number"],
+.booking-form input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.booking-form input:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+/* Buttons */
+.booking-form .btn,
+a.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.booking-form .btn:hover,
+a.btn:hover {
+    background-color: #219150;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.alert-error {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.alert-success {
+    background-color: #27ae60;
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        width: 90% !important;
+        padding: 20px;
+    }
+
+    .booking-form input[type="text"],
+    .booking-form input[type="number"],
+    .booking-form input[type="email"] {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .booking-form .btn,
+    a.btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+
+/* Dashboard Cards Container */
+.dashboard-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Individual Card */
+.dashboard-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 15px 20px;
+    background-color: #27ae60;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.dashboard-card .icon {
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+.dashboard-card:hover {
+    background-color: #219150;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .dashboard-card {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    .dashboard-card .icon {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+}
+
+/* Bookings Table */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.bookings-table th,
+.bookings-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 14px;
+}
+
+.bookings-table th {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.bookings-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Buttons */
+.btn-cancel {
+    background-color: #e74c3c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background-color: #c0392b;
+}
+
+.btn-view {
+    background-color: #27ae60;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.btn-view:hover {
+    background-color: #219150;
+}
+
+/* Alert info */
+.alert-info {
+    background-color: #3498db;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+/* Ticket Summary/Card */
+.ticket-summary {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* Buttons */
+.booking-form .btn,
+a.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.booking-form .btn:hover,
+a.btn:hover {
+    background-color: #219150;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        width: 90% !important;
+        padding: 20px;
+    }
+
+    .booking-form .btn,
+    a.btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+/* Search Form */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-form .form-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-form label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.search-form select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.search-form select:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+.search-form .btn {
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-form .btn:hover {
+    background-color: #219150;
+}
+
+/* Schedules Grid */
+.schedules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.schedule-card {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.schedule-card p {
+    margin: 4px 0;
+}
+
+.btn-book {
+    margin-top: auto;
+    text-align: center;
+}
+
+.alert-info {
+    background-color: #3498db;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .search-form {
+        flex-direction: column;
+    }
+}
+/* Ticket Page */
+.ticket-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border-top: 6px solid #27ae60;
+    font-family: Arial, sans-serif;
+}
+
+.ticket-container h2 {
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 25px;
+}
+
+.ticket-section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.ticket-section:last-child {
+    border-bottom: none;
+}
+
+.ticket-section p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.label {
+    font-weight: bold;
+    color: #333;
+}
+
+.value {
+    color: #555;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.print-btn {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+.print-btn:hover {
+    background-color: #219150;
+}
+
+.btn-secondary {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #2980b9;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .ticket-container {
+        padding: 20px;
+    }
+
+    .ticket-section p {
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 10px 0;
+        font-size: 14px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .btn {
+        display: none;
+    }
+
+    .ticket-container {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+    }
+}
+/* Login / Register */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #27ae60;
+}
+
+.login-form .btn {
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-form .btn:hover {
+    background-color: #219150;
+}
+
+.alert-error {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+}
+/* Admin Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Cards */
+.dashboard-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.dashboard-card h3 {
+    margin: 10px 0;
+    color: #0b3c5d;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    color: #555;
+    flex-grow: 1;
+}
+
+/* Card Icon */
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* Card Buttons */
+.btn-card {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-card:hover {
+    background-color: #219150;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Admin Tables */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+.admin-table th {
+    background-color: #f5f5f5;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #27ae60;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #219150;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-secondary {
+    background-color: #7f8c8d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #606060;
+}
+
+/* Forms */
+.form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-card input, .form-card select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-card input:focus, .form-card select:focus {
+    outline: none;
+    border-color: #27ae60;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .admin-table, .form-card {
+        width: 100%;
+    }
+}
+
+
+
+/* Admin Tables, Buttons, Forms already defined from Pods section */
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { padding: 10px 12px; border:1px solid #ccc; text-align:center; }
+.admin-table th { background-color:#f5f5f5; }
+
+.btn { padding:8px 12px; border-radius:6px; font-weight:bold; text-decoration:none; cursor:pointer; transition:0.3s;}
+.btn-primary { background-color:#27ae60; color:white; }
+.btn-primary:hover { background-color:#219150; }
+.btn-danger { background-color:#e74c3c; color:white; }
+.btn-danger:hover { background-color:#c0392b; }
+.btn-secondary { background-color:#7f8c8d; color:white; }
+.btn-secondary:hover { background-color:#606060; }
+
+.form-card { display:flex; flex-direction:column; gap:15px; }
+.form-card input, .form-card select { padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px; }
+.form-card input:focus, .form-card select:focus { outline:none; border-color:#27ae60; }
